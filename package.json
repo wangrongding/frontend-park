@@ -21,6 +21,9 @@
     "url": "https://github.com/wangrongding/frontend-park.git"
   },
   "version": "0.0.1",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
