@@ -191,6 +191,8 @@
 pnpm i
 ```
 
+本项目在浏览器中使用 Fabric.js。`.pnpmfile.cjs` 仅跳过 Fabric 可选的 Node.js 原生 `canvas` 后端，浏览器中的 Canvas 示例不受影响。
+
 ## 需要注意的是
 
 由于该仓库有一些依赖包,依赖了二进制文件

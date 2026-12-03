@@ -128,7 +128,6 @@
   },
   "pnpm": {
     "overrides": {
-      "@mapbox/node-pre-gyp>tar": "^7.5.22",
       "@commitlint/is-ignored>semver": "^7.7.1",
       "source-map-resolve>decode-uri-component": "^0.5.0"
     }
