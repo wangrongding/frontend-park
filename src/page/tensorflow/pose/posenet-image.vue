@@ -12,13 +12,13 @@ const detectorConfig = {
   runtime: 'tfjs',
   modelType: 'full',
 }
-let loading = $ref(false)
+const loading = ref(false)
 let detector: any
 let posenetInput: any
 
 // 打开摄像头
 const init = async () => {
-  loading = true
+  loading.value = true
   detector = await poseDetection.createDetector(model, detectorConfig)
 
   posenetInput = document.getElementById('local-video') as HTMLVideoElement
@@ -35,7 +35,7 @@ const init = async () => {
     },
   })
   posenetInput.srcObject = stream
-  loading = false
+  loading.value = false
 }
 
 const identify = async () => {

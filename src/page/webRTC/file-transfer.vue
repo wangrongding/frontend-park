@@ -3,7 +3,7 @@ import { ElMessage } from 'element-plus'
 import io, { Socket } from 'socket.io-client'
 
 const peerConnection = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.voipbuster.com' }] })
-const userId = $ref(Math.random().toString(36).substring(2))
+const userId = ref(Math.random().toString(36).substring(2))
 const roomId = ref('123')
 let socket: Socket
 let offerSdp: string
@@ -35,11 +35,11 @@ function initConnect() {
   })
   // 当有用户加入房间时触发
   socket.on('welcome', (data) => {
-    ElMessage.success(data.userId === userId ? '🦄成功加入房间' : `🦄${data.userId}加入房间`)
+    ElMessage.success(data.userId === userId.value ? '🦄成功加入房间' : `🦄${data.userId}加入房间`)
   })
   // 当有用户离开房间时触发
   socket.on('leave', (data) => {
-    ElMessage.warning(data.userId === userId ? '🦄成功离开房间' : `🦄${data.userId}离开房间`)
+    ElMessage.warning(data.userId === userId.value ? '🦄成功离开房间' : `🦄${data.userId}离开房间`)
   })
   // 当有用户发送消息时触发
   socket.on('message', (data) => {})
@@ -48,7 +48,7 @@ function initConnect() {
     // 发送 offer
     if (offerSdp) {
       socket.emit('offer', {
-        userId,
+        userId: userId.value,
         roomId: roomId.value,
         sdp: offerSdp,
       })
@@ -68,7 +68,7 @@ function initConnect() {
 
 // 连接成功
 function handleConnect() {
-  socket.emit('join', { userId, roomId: roomId.value })
+  socket.emit('join', { userId: userId.value, roomId: roomId.value })
 }
 
 // 创建 offer
@@ -80,7 +80,7 @@ async function createOffer() {
       // 发送 offer
       if (offerSdp) {
         socket.emit('offer', {
-          userId,
+          userId: userId.value,
           roomId: roomId.value,
           sdp: offerSdp,
         })
@@ -98,7 +98,7 @@ async function createAnswer(val: string) {
     // 当一个新的 answer ICE candidate 被创建时
     if (event.candidate) {
       socket.emit('answer', {
-        userId,
+        userId: userId.value,
         roomId: roomId.value,
         sdp: JSON.stringify(peerConnection.localDescription),
       })
@@ -122,7 +122,7 @@ function handleLeave() {
   // 关闭对等连接
   peerConnection.close()
   // 发送离开的消息
-  socket.emit('leave', { userId, roomId: roomId.value })
+  socket.emit('leave', { userId: userId.value, roomId: roomId.value })
   // 关闭socket连接
   socket.disconnect()
 }

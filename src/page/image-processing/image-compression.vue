@@ -24,7 +24,7 @@ import SuperForm from '@/components/SuperForm/index.vue'
 //   },
 // })
 
-const loading = $ref(false)
+const loading = ref(false)
 const MIME_TYPE = 'image/jpeg'
 const maxWidth = 320
 const maxHeight = 180

@@ -3,7 +3,7 @@ import { PoseDetector } from '@tensorflow-models/pose-detection'
 import * as poseDetection from '@tensorflow-models/pose-detection'
 import '@tensorflow/tfjs-backend-webgl'
 
-let loading = $ref(false)
+const loading = ref(false)
 let posenetInput: HTMLVideoElement | HTMLImageElement | HTMLCanvasElement
 let posenetOutput: HTMLCanvasElement
 let posenetOutputCtx: CanvasRenderingContext2D
@@ -13,7 +13,7 @@ let model: poseDetection.SupportedModels.PoseNet
 // const model = poseDetection.SupportedModels.MoveNet
 // 初始化
 const init = async () => {
-  loading = true
+  loading.value = true
   // 获取 canvas 元素
   posenetOutput = document.getElementById('output') as HTMLCanvasElement
   posenetOutputCtx = posenetOutput.getContext('2d')!
@@ -31,7 +31,7 @@ const init = async () => {
     // 有三种模型的类型可供选择：”lite”、”full “和 “heavy”。这些改变了检测模型的大小。Lite的检测精度最低，但性能最好，而 “heavy “的检测精度最好，但更消耗性能，而 “full “则处于中间位置。我们选择了它 。
     modelType: 'full',
   })
-  loading = false
+  loading.value = false
   detectPose()
 }
 

@@ -137,7 +137,7 @@ async function getLocalStream() {
   })
   // 播放本地视频流
   playStream()
-  isLocalStreamOpen = true
+  isLocalStreamOpen.value = true
 }
 
 // 关闭本地音视频流
@@ -145,13 +145,13 @@ function closeLocalStream() {
   localStream.getTracks().forEach((track) => {
     track.stop()
   })
-  isLocalStreamOpen = false
+  isLocalStreamOpen.value = false
 }
 
 // 操作本地音视频流
-let isLocalStreamOpen = $ref(false)
+const isLocalStreamOpen = ref(false)
 function handleLocalStream() {
-  if (isLocalStreamOpen) {
+  if (isLocalStreamOpen.value) {
     closeLocalStream()
   } else {
     getLocalStream()

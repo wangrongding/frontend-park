@@ -1,8 +1,4 @@
-import type {
-  RouteLocationNormalized,
-  NavigationGuardNext,
-  NavigationGuardWithThis,
-} from 'vue-router'
+import type { RouteLocationNormalized } from 'vue-router'
 import NProgress from 'nprogress' // progress bar
 import 'nprogress/nprogress.css' // progress bar style
 import router from '@/router/index'
@@ -35,16 +31,12 @@ beforeRouteEnter: 进入组件页面前
 beforeRouteUpdate：组件路由更新前
 beforeRouteLeave：离开组件前
 */
-router.beforeEach((async (
-  to: toRouteType,
-  from: toRouteType,
-  next: NavigationGuardNext,
-) => {
+router.beforeEach(async (to, from, next) => {
   // console.log('🚀🚀🚀 / to', to)
   NProgress.start()
-  next()
+  next?.()
   window.document.title = `${name} | ${to.meta.title}`
-}) as NavigationGuardWithThis<undefined>)
+})
 
 router.afterEach(async () => {
   NProgress.done()

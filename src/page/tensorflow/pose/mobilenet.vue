@@ -6,11 +6,11 @@ import '@tensorflow/tfjs-backend-webgl'
 
 import testImg from '@/assets/test.jpg'
 
-let loading = $ref(false)
-let infoList: any = $ref([])
+const loading = ref(false)
+const infoList = ref<any>([])
 
 const identify = async () => {
-  loading = true
+  loading.value = true
   const testImg = document.getElementById('local') as HTMLImageElement
   // Load the model.
   const model = await mobilenet.load(/* { version: "1.0" } */)
@@ -18,8 +18,8 @@ const identify = async () => {
   const predictions = await model.classify(testImg)
   // eslint-disable-next-line no-console
   console.log('🚀🚀🚀 / predictions', predictions)
-  infoList = predictions
-  loading = false
+  infoList.value = predictions
+  loading.value = false
 }
 </script>
 
